@@ -7,9 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { GraduationCap, Loader2, AlertCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '@/alert';
 
 export default function AuthPage() {
   const [loading, setLoading] = useState(false);
@@ -48,12 +49,15 @@ export default function AuthPage() {
     e.preventDefault();
     setLoading(true);
     
+    const formData = new FormData(e.currentTarget);
+    const plan = formData.get('subscription');
+    
     // Mock signup success
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     toast({
       title: "Account Created",
-      description: "In this mock version, you can now log in with the provided credentials.",
+      description: `Your account with the ${plan} plan has been registered. You can now log in with the provided credentials.`,
     });
     setLoading(false);
   };
@@ -141,20 +145,37 @@ export default function AuthPage() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="firstName">First Name</Label>
-                        <Input id="firstName" placeholder="John" required />
+                        <Input id="firstName" name="firstName" placeholder="John" required />
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="lastName">Last Name</Label>
-                        <Input id="lastName" placeholder="Doe" required />
+                        <Input id="lastName" name="lastName" placeholder="Doe" required />
                       </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="signup-email">Email</Label>
-                      <Input id="signup-email" type="email" placeholder="name@example.com" required />
+                      <Input id="signup-email" name="email" type="email" placeholder="name@example.com" required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="signup-password">Password</Label>
-                      <Input id="signup-password" type="password" required />
+                      <Input id="signup-password" name="password" type="password" required />
+                    </div>
+                    <div className="space-y-3 pt-2">
+                      <Label>Choose Your Subscription</Label>
+                      <RadioGroup defaultValue="both" name="subscription" className="flex flex-col space-y-1">
+                        <div className="flex items-center space-x-2 p-2 rounded-md hover:bg-secondary/50 transition-colors">
+                          <RadioGroupItem value="exams" id="plan-exams" />
+                          <Label htmlFor="plan-exams" className="font-normal cursor-pointer flex-1">Exam Preparation Only</Label>
+                        </div>
+                        <div className="flex items-center space-x-2 p-2 rounded-md hover:bg-secondary/50 transition-colors">
+                          <RadioGroupItem value="journey" id="plan-journey" />
+                          <Label htmlFor="plan-journey" className="font-normal cursor-pointer flex-1">Abroad Journey Only</Label>
+                        </div>
+                        <div className="flex items-center space-x-2 p-2 rounded-md hover:bg-secondary/50 transition-colors">
+                          <RadioGroupItem value="both" id="plan-both" />
+                          <Label htmlFor="plan-both" className="font-normal cursor-pointer flex-1">Complete (Exams + Journey)</Label>
+                        </div>
+                      </RadioGroup>
                     </div>
                   </CardContent>
                   <CardFooter>
@@ -177,7 +198,6 @@ export default function AuthPage() {
             <span className="underline underline-offset-4 hover:text-primary cursor-pointer">
               Privacy Policy
             </span>
-            .
           </p>
         </div>
       </div>
