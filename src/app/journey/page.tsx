@@ -1,11 +1,14 @@
 "use client"
 
 import { useState } from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CheckCircle2, Globe, GraduationCap, FileText, Send, UserCircle } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { CheckCircle2, Globe, GraduationCap, FileText, Send, UserCircle, Lock, Sparkles, ArrowRight, CreditCard } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const JOURNEY_STEPS = [
   {
@@ -13,7 +16,6 @@ const JOURNEY_STEPS = [
     title: 'Country Selection',
     icon: Globe,
     description: 'Choose your ideal destination based on course, budget, and post-study work opportunities.',
-    options: ['USA', 'UK', 'Canada', 'Australia', 'Germany'],
     content: 'Our research indicates that USA remains top for STEM, while Germany offers excellent value for engineering. UK is preferred for its 1-year Master programs.'
   },
   {
@@ -29,102 +31,177 @@ const JOURNEY_STEPS = [
     icon: GraduationCap,
     description: 'Shortlist universities based on ranking, faculty, and research opportunities.',
     content: 'We suggest choosing 2 ambitious, 3 moderate, and 2 safe options to maximize your chances of success.'
-  },
-  {
-    id: 'application',
-    title: 'Application Process',
-    icon: Send,
-    description: 'Prepare SOPs, LORs, and transcripts for your university applications.',
-    content: 'Applications usually open 12 months before the start date. Keep track of deadlines for Early Action and Regular Decision.'
-  },
-  {
-    id: 'visa',
-    title: 'Visa Guidance',
-    icon: UserCircle,
-    description: 'Secure your student visa with expert assistance in document preparation and interviews.',
-    content: 'The visa process varies by country. For the US (F1), you will need your I-20 form before scheduling your interview.'
   }
 ];
 
 export default function JourneyPlanner() {
-  const [activeStep, setActiveStep] = useState(JOURNEY_STEPS[0].id);
+  const [step, setStep] = useState<'survey' | 'results'>('survey');
+  const [isSubscribed, setIsSubscribed] = useState(false);
 
-  return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <Badge className="mb-4 bg-accent text-accent-foreground px-3 py-1">Roadmap to Success</Badge>
-          <h1 className="text-4xl font-bold tracking-tight text-primary mb-4">Your Abroad Study Journey</h1>
-          <p className="text-muted-foreground text-lg">A progressive guide to navigating the complexities of international education.</p>
-        </div>
+  const handleSurveySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setStep('results');
+  };
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Navigation Steps */}
-          <div className="md:col-span-1 space-y-4">
-            {JOURNEY_STEPS.map((step, idx) => (
-              <button
-                key={step.id}
-                onClick={() => setActiveStep(step.id)}
-                className={`w-full text-left p-4 rounded-xl border transition-all duration-200 group flex items-start gap-3 ${
-                  activeStep === step.id 
-                    ? 'bg-primary text-primary-foreground border-primary shadow-md' 
-                    : 'bg-card hover:border-accent hover:bg-secondary/50'
-                }`}
-              >
-                <div className={`mt-1 rounded-full p-1.5 ${activeStep === step.id ? 'bg-accent text-primary' : 'bg-secondary text-primary'}`}>
-                  <step.icon className="h-4 w-4" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs opacity-70 mb-0.5">Step {idx + 1}</span>
-                  <span className="font-semibold text-sm leading-tight">{step.title}</span>
-                </div>
-              </button>
-            ))}
+  if (step === 'survey') {
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-10">
+            <Badge className="mb-4 bg-accent text-accent-foreground px-3 py-1">Personalized Discovery</Badge>
+            <h1 className="text-4xl font-bold tracking-tight text-primary mb-4">Find Your Perfect Path</h1>
+            <p className="text-muted-foreground text-lg">Answer a few questions to generate your custom abroad study roadmap.</p>
           </div>
 
-          {/* Step Detail Content */}
-          <div className="md:col-span-3">
-            {JOURNEY_STEPS.map((step) => (
-              activeStep === step.id && (
-                <Card key={step.id} className="animate-in fade-in slide-in-from-right-4 duration-500 h-full">
-                  <CardHeader className="border-b bg-secondary/30">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <CardTitle className="text-2xl text-primary">{step.title}</CardTitle>
-                        <CardDescription className="text-base mt-2">{step.description}</CardDescription>
-                      </div>
-                      <step.icon className="h-10 w-10 text-accent opacity-20" />
-                    </div>
-                  </CardHeader>
-                  <CardContent className="pt-8">
-                    <div className="prose prose-blue max-w-none mb-8">
-                      <p className="text-muted-foreground leading-relaxed">{step.content}</p>
-                    </div>
+          <Card className="border-t-4 border-t-accent shadow-xl">
+            <form onSubmit={handleSurveySubmit}>
+              <CardContent className="pt-8 space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="destination">What is your dream destination?</Label>
+                  <Select required>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select Country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="usa">USA</SelectItem>
+                      <SelectItem value="uk">UK</SelectItem>
+                      <SelectItem value="canada">Canada</SelectItem>
+                      <SelectItem value="australia">Australia</SelectItem>
+                      <SelectItem value="germany">Germany</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
 
-                    {step.id === 'country' && (
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-                        {step.options?.map(opt => (
-                          <div key={opt} className="flex items-center gap-2 p-3 rounded-lg border bg-secondary/20 hover:bg-secondary transition-colors cursor-pointer">
-                            <CheckCircle2 className="h-4 w-4 text-accent" />
-                            <span className="font-medium text-sm">{opt}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                <div className="space-y-2">
+                  <Label htmlFor="degree">Level of Study</Label>
+                  <Select required>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select Degree" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="bachelors">Bachelor's Degree</SelectItem>
+                      <SelectItem value="masters">Master's Degree</SelectItem>
+                      <SelectItem value="phd">PhD / Research</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
 
-                    <div className="flex items-center gap-4 border-t pt-8">
-                      <Button className="flex-1">Explore Detail Guide</Button>
-                      <Button variant="outline" asChild>
-                        <a href="/coordinator">Talk to Expert</a>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              )
-            ))}
-          </div>
+                <div className="space-y-2">
+                  <Label htmlFor="major">Field of Interest</Label>
+                  <Input id="major" placeholder="e.g. Computer Science, Business Analytics" required />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="budget">Annual Tuition Budget (USD)</Label>
+                  <Select required>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select Budget Range" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="low">$10k - $20k</SelectItem>
+                      <SelectItem value="mid">$20k - $40k</SelectItem>
+                      <SelectItem value="high">$40k+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button type="submit" className="w-full h-12 text-lg group">
+                  View My Shortlisted Journey <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12 relative">
+      <div className="text-center mb-12">
+        <h1 className="text-3xl font-bold text-primary mb-2">Your Personalized Roadmap</h1>
+        <p className="text-muted-foreground">Based on your preferences, here is your step-by-step guide.</p>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative">
+        {/* Results with conditional blur */}
+        <div className={cn("space-y-8 transition-all duration-500", !isSubscribed && "blur-md pointer-events-none select-none grayscale")}>
+          {JOURNEY_STEPS.map((s, idx) => (
+            <Card key={s.id} className="relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1 h-full bg-accent" />
+              <CardHeader className="flex flex-row items-center gap-4">
+                <div className="h-12 w-12 rounded-full bg-secondary flex items-center justify-center text-primary">
+                  <s.icon className="h-6 w-6" />
+                </div>
+                <div>
+                  <CardTitle>Step {idx + 1}: {s.title}</CardTitle>
+                  <CardDescription>{s.description}</CardDescription>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-muted-foreground">{s.content}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Paywall Overlay */}
+        {!isSubscribed && (
+          <div className="absolute inset-0 z-20 flex items-center justify-center px-4">
+            <Card className="max-w-md w-full shadow-2xl border-2 border-accent/50 animate-in fade-in zoom-in-95 duration-500">
+              <CardHeader className="text-center pb-2">
+                <div className="mx-auto h-16 w-16 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                  <Lock className="h-8 w-8 text-accent" />
+                </div>
+                <CardTitle className="text-2xl">Unlock Your Full Roadmap</CardTitle>
+                <CardDescription>Get expert guidance, university shortlists, and visa checklists tailored for you.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4 pt-4">
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 text-sm">
+                  <Sparkles className="h-5 w-5 text-accent" />
+                  <span>AI-Powered University Matching</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 text-sm">
+                  <CheckCircle2 className="h-5 w-5 text-accent" />
+                  <span>Step-by-step Visa Document Checklist</span>
+                </div>
+                <div className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 text-sm">
+                  <CreditCard className="h-5 w-5 text-accent" />
+                  <span>Exclusive Scholarship Opportunities</span>
+                </div>
+                
+                <div className="pt-4 text-center">
+                  <div className="text-3xl font-bold text-primary">$19<span className="text-sm font-normal text-muted-foreground">/one-time</span></div>
+                  <p className="text-xs text-muted-foreground mt-1">Join 5,000+ students studying abroad this year</p>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col gap-3">
+                <Button className="w-full h-12 text-lg" onClick={() => setIsSubscribed(true)}>
+                  Subscribe to Unlock
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setStep('survey')}>
+                  Back to Survey
+                </Button>
+              </CardFooter>
+            </Card>
+          </div>
+        )}
+      </div>
+
+      {isSubscribed && (
+        <div className="mt-12 text-center">
+          <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 mb-4 px-4 py-1">
+            <Sparkles className="h-3 w-3 mr-1" /> Premium Plan Active
+          </Badge>
+          <div className="flex justify-center gap-4">
+            <Button variant="outline" asChild>
+              <a href="/coordinator">Chat with an Expert</a>
+            </Button>
+            <Button>Download Full Guide (PDF)</Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
