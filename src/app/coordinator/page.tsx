@@ -7,11 +7,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Phone, UserCheck, LayoutDashboard, Clock, CheckCircle, XCircle, Search, Filter } from 'lucide-react';
+import { Phone, UserCheck, LayoutDashboard, Clock, CheckCircle, XCircle, Search, Filter, GraduationCap, ClipboardList, ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+type Student = {
+  name: string;
+  interest: string;
+  time: string;
+  status: string;
+  email?: string;
+};
 
 export default function CoordinatorPortal() {
   const [view, setView] = useState<'request' | 'portal'>('request');
+  const [assessmentStudent, setAssessmentStudent] = useState<Student | null>(null);
   const { toast } = useToast();
 
   const handleRequestSubmit = (e: React.FormEvent) => {
@@ -22,33 +32,148 @@ export default function CoordinatorPortal() {
     });
   };
 
+  const handleAssessmentSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast({
+      title: "Assessment Saved",
+      description: `Shortlist generated for ${assessmentStudent?.name}.`,
+    });
+    setAssessmentStudent(null);
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="flex justify-center mb-8">
-        <div className="inline-flex items-center p-1 rounded-full bg-secondary border">
-          <button 
-            onClick={() => setView('request')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${view === 'request' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
-          >
-            User: Request Call
-          </button>
-          <button 
-            onClick={() => setView('portal')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${view === 'portal' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
-          >
-            Mock Coordinator Portal
-          </button>
-        </div>
+        {!assessmentStudent && (
+          <div className="inline-flex items-center p-1 rounded-full bg-secondary border">
+            <button 
+              onClick={() => setView('request')}
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${view === 'request' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
+            >
+              User: Request Call
+            </button>
+            <button 
+              onClick={() => setView('portal')}
+              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${view === 'portal' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'}`}
+            >
+              Mock Coordinator Portal
+            </button>
+          </div>
+        )}
       </div>
 
-      {view === 'request' ? (
+      {assessmentStudent ? (
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="flex items-center gap-4 mb-4">
+            <Button variant="ghost" size="sm" onClick={() => setAssessmentStudent(null)}>
+              <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
+            </Button>
+            <h1 className="text-2xl font-bold text-primary">University Shortlisting Assessment</h1>
+          </div>
+
+          <Card className="border-t-4 border-t-accent shadow-lg">
+            <CardHeader className="bg-secondary/30">
+              <div className="flex justify-between items-center">
+                <div>
+                  <CardTitle>Student Profile: {assessmentStudent.name}</CardTitle>
+                  <CardDescription>Fill this form to generate expert university recommendations.</CardDescription>
+                </div>
+                <Badge variant="outline" className="bg-background">{assessmentStudent.interest}</Badge>
+              </div>
+            </CardHeader>
+            <form onSubmit={handleAssessmentSubmit}>
+              <CardContent className="pt-8 space-y-8">
+                {/* Personal & Contact Section */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Basic Information</h3>
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name</Label>
+                      <Input id="firstName" defaultValue={assessmentStudent.name.split(' ')[0]} required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name</Label>
+                      <Input id="lastName" defaultValue={assessmentStudent.name.split(' ')[1] || ''} required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address</Label>
+                      <Input id="email" type="email" placeholder="student@example.com" required />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Academic Profile</h3>
+                    <div className="space-y-2">
+                      <Label htmlFor="gpa">Latest GPA / Percentage</Label>
+                      <Input id="gpa" placeholder="e.g. 3.8/4.0 or 85%" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="degree">Last Degree Obtained</Label>
+                      <Input id="degree" placeholder="e.g. B.Tech Computer Science" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="backlogs">Active Backlogs (if any)</Label>
+                      <Input id="backlogs" type="number" defaultValue="0" />
+                    </div>
+                  </div>
+                </div>
+
+                <hr className="border-dashed" />
+
+                {/* Test Scores & Interests */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Standardized Tests</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="ielts">IELTS/TOEFL Score</Label>
+                        <Input id="ielts" placeholder="e.g. 7.5" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="gre">GRE/GMAT Score</Label>
+                        <Input id="gre" placeholder="e.g. 320" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Work Experience</h3>
+                    <div className="space-y-2">
+                      <Label htmlFor="exp">Years of Experience</Label>
+                      <Input id="exp" type="number" placeholder="e.g. 2" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h3 className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">Consultant Recommendations</h3>
+                  <div className="space-y-2">
+                    <Label htmlFor="reco">Proposed Universities (Shortlist)</Label>
+                    <Textarea id="reco" placeholder="1. University of Toronto&#10;2. UBC&#10;3. McGill" className="min-h-[120px]" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="notes">Internal Coordinator Notes</Label>
+                    <Textarea id="notes" placeholder="Student is very keen on research-based programs with funding." />
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter className="bg-secondary/10 p-6 flex justify-between gap-4">
+                <Button variant="outline" type="button" onClick={() => setAssessmentStudent(null)}>Cancel</Button>
+                <Button type="submit" className="flex-1">
+                  <CheckCircle className="mr-2 h-4 w-4" /> Save Shortlist & Notify Student
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </div>
+      ) : view === 'request' ? (
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
             <h1 className="text-4xl font-bold text-primary mb-4">Talk to an Expert</h1>
             <p className="text-muted-foreground">Request a complimentary 10-minute consultation with our expert coordinators to kickstart your abroad study plans.</p>
           </div>
           
-          <Card className="border-t-4 border-t-accent">
+          <Card className="border-t-4 border-t-accent shadow-lg">
             <CardHeader>
               <CardTitle>Consultation Request</CardTitle>
               <CardDescription>Tell us a bit about your goals and we'll reach out.</CardDescription>
@@ -57,12 +182,12 @@ export default function CoordinatorPortal() {
               <form onSubmit={handleRequestSubmit} className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" placeholder="John" required />
+                    <Label htmlFor="firstNameReq">First Name</Label>
+                    <Input id="firstNameReq" placeholder="John" required />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" placeholder="Doe" required />
+                    <Label htmlFor="lastNameReq">Last Name</Label>
+                    <Input id="lastNameReq" placeholder="Doe" required />
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -96,7 +221,7 @@ export default function CoordinatorPortal() {
           </Card>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-in fade-in duration-500">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <h1 className="text-2xl font-bold text-primary">Coordinator Dashboard</h1>
@@ -114,7 +239,7 @@ export default function CoordinatorPortal() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <Card className="bg-primary text-primary-foreground">
+            <Card className="bg-primary text-primary-foreground shadow-md">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium opacity-80">Active Leads</CardTitle>
                 <div className="text-2xl font-bold">24</div>
@@ -123,7 +248,7 @@ export default function CoordinatorPortal() {
                 <div className="text-xs opacity-70">+4 since yesterday</div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="shadow-sm">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Consultations Today</CardTitle>
                 <div className="text-2xl font-bold text-primary">12</div>
@@ -132,7 +257,7 @@ export default function CoordinatorPortal() {
                 <div className="text-xs text-muted-foreground">Next in 4 mins</div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="shadow-sm">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Pending Apps</CardTitle>
                 <div className="text-2xl font-bold text-primary">8</div>
@@ -141,7 +266,7 @@ export default function CoordinatorPortal() {
                 <div className="text-xs text-muted-foreground">3 require action</div>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="shadow-sm">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-medium text-muted-foreground">Visa Success Rate</CardTitle>
                 <div className="text-2xl font-bold text-primary">98.4%</div>
@@ -152,10 +277,10 @@ export default function CoordinatorPortal() {
             </Card>
           </div>
 
-          <Card>
+          <Card className="shadow-md">
             <CardHeader>
               <CardTitle>Recent Consultation Requests</CardTitle>
-              <CardDescription>Click to start the session or view student profile.</CardDescription>
+              <CardDescription>Process subscribed students and generate university shortlists.</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <div className="overflow-x-auto">
@@ -176,7 +301,7 @@ export default function CoordinatorPortal() {
                       { name: 'Amara Okafor', interest: 'US Visa Help', time: '15 mins ago', status: 'Pending' },
                       { name: 'David Smith', interest: 'GRE Plan', time: '30 mins ago', status: 'Completed' },
                     ].map((req, i) => (
-                      <tr key={i} className="hover:bg-secondary/20 transition-colors">
+                      <tr key={i} className="hover:bg-secondary/20 transition-colors group">
                         <td className="px-6 py-4 font-medium">{req.name}</td>
                         <td className="px-6 py-4">{req.interest}</td>
                         <td className="px-6 py-4 flex items-center gap-1.5">
@@ -190,8 +315,13 @@ export default function CoordinatorPortal() {
                         </td>
                         <td className="px-6 py-4 text-right">
                           <div className="flex justify-end gap-2">
-                            <Button size="sm" variant="outline" className="h-8">Profile</Button>
-                            <Button size="sm" className="h-8">Connect</Button>
+                            <Button 
+                              size="sm" 
+                              className="h-8 bg-accent text-accent-foreground hover:bg-accent/90"
+                              onClick={() => setAssessmentStudent(req)}
+                            >
+                              <ClipboardList className="mr-2 h-4 w-4" /> Assess
+                            </Button>
                           </div>
                         </td>
                       </tr>
