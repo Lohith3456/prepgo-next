@@ -29,8 +29,12 @@ export function Navbar() {
           </Link>
         </nav>
         <div className="flex items-center space-x-4">
-          <Button variant="outline" className="hidden sm:inline-flex">Log In</Button>
-          <Button>Get Started</Button>
+          <Button variant="outline" className="hidden sm:inline-flex" asChild>
+            <Link href="/login">Log In</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/login">Get Started</Link>
+          </Button>
         </div>
       </div>
     </header>
