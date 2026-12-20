@@ -14,7 +14,7 @@ export default function Home() {
               Your Gateway to <span className="text-accent">Global Education</span>
             </h1>
             <p className="text-lg text-primary-foreground/90 mb-10 leading-relaxed">
-              Master your exams and navigate your study abroad journey with PrepGo1's expert tools and personalized guidance.
+              Master your exams and navigate your study abroad journey with Prep Go Next 18's expert tools and personalized guidance.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
@@ -106,7 +106,7 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold mb-8">Need Expert Help?</h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            Our education coordinators are available for a 10-minute discovery call to discuss your aspirations and how PrepGo1 can help.
+            Our education coordinators are available for a 10-minute discovery call to discuss your aspirations and how Prep Go Next 18 can help.
           </p>
           <Button size="lg" asChild>
             <Link href="/coordinator">Book a Consultation</Link>

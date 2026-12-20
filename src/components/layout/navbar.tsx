@@ -8,7 +8,7 @@ export function Navbar() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center space-x-2">
           <GraduationCap className="h-8 w-8 text-primary" />
-          <span className="text-xl font-bold tracking-tight text-primary">PrepGo1</span>
+          <span className="text-xl font-bold tracking-tight text-primary">Prep Go Next 18</span>
         </Link>
         <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
           <Link href="/exams" className="flex items-center space-x-1 hover:text-accent transition-colors">
