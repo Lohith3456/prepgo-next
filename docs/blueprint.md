@@ -1,4 +1,4 @@
-# **App Name**: PrepGo
+# **App Name**: Prep Go Next 25
 
 ## Core Features:
 
