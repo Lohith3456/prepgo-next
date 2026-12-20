@@ -36,7 +36,7 @@ export default function AuthPage() {
     if (email === HARDCODED_EMAIL && password === HARDCODED_PASSWORD) {
       toast({
         title: "Login Successful",
-        description: "Welcome back to Prep Go Next 259!",
+        description: "Welcome back to Prep 2!",
       });
       router.push('/');
     } else {
@@ -68,12 +68,12 @@ export default function AuthPage() {
         <div className="absolute inset-0 bg-primary" />
         <div className="relative z-20 flex items-center text-lg font-medium">
           <GraduationCap className="mr-2 h-6 w-6" />
-          Prep Go Next 259
+          Prep 2
         </div>
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
             <p className="text-lg">
-              "Prep Go Next 259 helped me ace my IELTS and navigate the complex process of applying to US universities. Their personalized roadmap is a game changer."
+              "Prep 2 helped me ace my IELTS and navigate the complex process of applying to US universities. Their personalized roadmap is a game changer."
             </p>
             <footer className="text-sm">Sofia Rodriguez, MS in Data Science</footer>
           </blockquote>
@@ -83,7 +83,7 @@ export default function AuthPage() {
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[400px]">
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight text-primary">
-              Welcome to Prep Go Next 259
+              Welcome to Prep 2
             </h1>
             <p className="text-sm text-muted-foreground">
               Enter your credentials to access your dashboard

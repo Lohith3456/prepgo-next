@@ -1,4 +1,4 @@
-# **App Name**: Prep Go Next 259
+# **App Name**: Prep 2
 
 ## Core Features:
 

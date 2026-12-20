@@ -214,7 +214,7 @@ export default function CoordinatorPortal() {
                   Request Immediate Call
                 </Button>
                 <p className="text-xs text-center text-muted-foreground">
-                  By clicking, you agree to be contacted by a Prep Go Next 259 coordinator on the provided number.
+                  By clicking, you agree to be contacted by a Prep 2 coordinator on the provided number.
                 </p>
               </form>
             </CardContent>
