@@ -4,7 +4,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Prep Go Next 25 - Your Global Education Partner',
+  title: 'Prep 2 - Your Global Education Partner',
   description: 'Expert exam preparation and step-by-step guidance for your study abroad journey.',
 };
 
