@@ -1,4 +1,4 @@
-# **App Name**: PrepGo
+# **App Name**: prep212
 
 ## Core Features:
 
